@@ -1,0 +1,24 @@
+name: Check Comment in README
+
+on:
+    push:
+        paths:
+            - README.md
+    pull_request:
+        paths:
+            - README.md
+
+jobs:
+    check-readme-comment:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v3
+
+            - name: Check for "Author:" comment in README
+              run: |
+                  if ! grep -q "^<!-- Author: " README.md; then
+                      echo "README.md does not start with a comment containing 'Author: '"
+                      exit 1
+                  fi
